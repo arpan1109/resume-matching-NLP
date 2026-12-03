@@ -1,89 +1,90 @@
-# Resume–Job Description Matcher (Classical NLP)
+# NLP Resume Matcher
 
-A small, deployable NLP project built with **Python + Streamlit**. It compares a resume with a job description using classical, explainable NLP techniques.
+An interactive NLP-powered application that analyzes resume–job description alignment using classical Natural Language Processing techniques. It extracts technical skills, calculates text similarity and skill coverage, identifies potential skill gaps, and generates a downloadable analysis report.
 
-## What it does
+## Live Demo
 
-- Accepts a resume as **PDF, DOCX, TXT, or pasted text**.
-- Accepts a job description as **PDF, DOCX, TXT, or pasted text**.
-- Extracts text from uploaded documents.
-- Computes **TF-IDF** vectors with unigrams and bigrams.
-- Measures document overlap using **cosine similarity**.
-- Detects skills using an editable, rule-based keyword dictionary.
-- Shows matched skills, skills not detected in the resume, and important job-description terms.
-- Lets the user download a plain-text analysis report.
+[Try the Resume Matcher](https://nlp-resume-matcher.streamlit.app)
 
-## NLP concepts used
+## Features
 
-| Concept | Purpose |
-|---|---|
-| Text normalization | Lowercases and standardizes whitespace before keyword matching. |
-| TF-IDF | Gives more weight to terms that are informative within the two documents. |
-| Unigrams and bigrams | Captures both single words and short phrases. |
-| Cosine similarity | Compares the TF-IDF vectors of the resume and job description. |
-| Rule-based skill extraction | Finds skills from a transparent dictionary in `app.py`. |
+### 1. Flexible Document Input
+- Upload resumes in PDF, DOCX, or TXT format.
+- Paste resume text directly into the application.
+- Upload job descriptions as PDF, DOCX, or TXT files, or paste the text directly.
+- Includes sample resume and job description text for testing without uploading personal documents.
 
-**No LLM, generative AI, external inference API, embeddings API, or downloaded language model is used.**
+### 2. NLP-Based Text Matching
+- Extracts text from resumes and job descriptions.
+- Applies text normalization and preprocessing.
+- Converts both documents into TF-IDF vectors.
+- Calculates cosine similarity to measure textual alignment.
 
-## Run locally
+### 3. Technical Skill Matching
+- Uses a transparent, rule-based technical keyword dictionary.
+- Identifies technical skills present in the resume and job description.
+- Displays matched skills and skills not detected in the resume.
+- Calculates job-description skill coverage based on recognized skills.
 
-Use Python 3.10 or newer.
+### 4. Important Job-Description Terms
+- Identifies important terms using TF-IDF.
+- Displays whether each term was found in the resume.
+- Helps users identify relevant keywords that may be missing from their resume.
+
+### 5. Analysis Report
+- Displays text similarity, matched skills, and skill coverage.
+- Shows the number of matched skills and skills not detected.
+- Provides a downloadable analysis report for further review.
+
+## How It Works
+
+1. Upload a resume or paste its text.
+2. Upload a job description or paste its text.
+3. The application extracts and preprocesses the document text.
+4. TF-IDF vectors and cosine similarity are used to measure textual alignment.
+5. A technical keyword dictionary identifies matched and missing skills.
+6. The application displays the results and generates a downloadable report.
+
+## Tech Stack
+
+- Python
+- Streamlit
+- Scikit-learn
+- TF-IDF Vectorization
+- Cosine Similarity
+- PDFPlumber
+- NLP Text Preprocessing
+- Rule-Based Skill Extraction
+
+## Run Locally
+
+Clone the repository:
 
 ```bash
-# 1. Create and activate a virtual environment
-python -m venv .venv
+git clone https://github.com/arpan1109/resume-matching-NLP.git
+cd resume-matching-NLP
+```
 
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
+Install the dependencies:
 
-# macOS / Linux
-source .venv/bin/activate
-
-# 2. Install dependencies
+```bash
 pip install -r requirements.txt
+```
 
-# 3. Start Streamlit
+Run the application:
+
+```bash
 streamlit run app.py
 ```
 
-The app normally opens at `http://localhost:8501`.
+## Limitations
 
-## Deploy on Streamlit Community Cloud
+The application measures text similarity and recognized skill coverage. These scores are not hiring probabilities or guarantees of job suitability.
 
-1. Create a GitHub repository, for example `resume-job-matcher`.
-2. Upload `app.py`, `requirements.txt`, `README.md`, and `.streamlit/config.toml` to the repository root.
-3. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub.
-4. Select **Create app**, choose the repository and branch, and set the main file path to `app.py`.
-5. Deploy. Streamlit installs the dependencies from `requirements.txt`.
+A skill marked as missing may still be present in the resume but not detected by the application's keyword matching rules. Users should review the results and tailor their resumes truthfully.
 
-No API keys, secrets, database, or model files are required.
+## Author
 
-## Customize the skills list
+Arpan Pal
 
-Open `app.py` and edit `SKILL_PATTERNS`. Each dictionary key is the displayed skill name and its value is a tuple of regular-expression patterns. Add patterns for the roles you want to support. Use specific patterns to reduce accidental matches.
-
-## Project structure
-
-```text
-resume_job_matcher/
-├── app.py                  # Streamlit UI and NLP pipeline
-├── requirements.txt        # Python dependencies
-├── README.md               # Setup and deployment guide
-└── .streamlit/
-    └── config.toml         # Streamlit theme and server settings
-```
-
-## Important limitations
-
-- The similarity percentage measures text overlap, **not** a hiring probability or an objective candidate score.
-- Skill detection only recognizes terms included in `SKILL_PATTERNS`; it does not understand synonyms or context like a human reviewer.
-- A skill listed as missing may be present under a different name or may simply not appear in the resume text. Only add skills that you genuinely have.
-- Scanned/image-only PDFs may not contain extractable text. OCR is not included in this beginner version; use a text-based PDF or paste the text.
-- The app code does not save uploaded file contents to a local file or database. On a hosted service, follow that service's privacy and data-handling terms and avoid uploading sensitive documents unless you are comfortable doing so.
-
-## Suggested future improvements (still without an LLM)
-
-- Add stemming or lemmatization with NLTK/spaCy.
-- Add a larger, role-specific skill taxonomy.
-- Add section-wise parsing for education, experience, and projects.
-- Add unit tests for text extraction and skill matching.
+[GitHub](https://github.com/arpan1109) | [LinkedIn](https://www.linkedin.com/in/arpan-pal-2k04/)
